@@ -1,0 +1,6 @@
+
+## Динамические библиотеки в Windows
+
+Программа использует Qt 6.8.3 по LGPL v3. Qt распространяется без изменений в отдельных заменяемых DLL и плагинах. Тексты LGPL v3, GPL v3, уведомления и SPDX-манифесты находятся в каталоге licenses Windows-архива. Изменение библиотек пользователем и обратная разработка для отладки таких изменений разрешены в рамках LGPL. Исходники клиентской части предоставлены в CyberNet-1.1.4-Source.zip. Для повторной компоновки см. README и scripts/build-windows.ps1.
+
+Соответствующие исходники модулей доступны у Qt — [qtbase 6.8.3](https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtbase-everywhere-src-6.8.3.tar.xz) и [qtsvg 6.8.3](https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtsvg-everywhere-src-6.8.3.tar.xz). См. также [условия Qt](https://www.qt.io/licensing/open-source-lgpl-obligations). Среда выполнения MinGW включает libstdc++ и libgcc с GCC Runtime Library Exception, а также libwinpthread. См. GCC.txt, MinGW-w64.txt и исходные проекты [GCC](https://gcc.gnu.org/releases.html) и [MinGW-w64](https://www.mingw-w64.org/). Перед перераспространением проверьте доступность соответствующего исходного кода и требования лицензий для конкретной поставки.

@@ -1,0 +1,27 @@
+name: CyberNet Windows x64
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: [self-hosted, Windows, X64, cybernet]
+    timeout-minutes: 60
+    env:
+      CARGO_TARGET_DIR: ${{ runner.temp }}\cybernet-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify provisioned core and build
+        shell: pwsh
+        run: |
+          if ((Get-FileHash $env:CYBERNET_CORE).Hash -ne '5f96a6576f506503ee75baa68aafefb536e24325ef1f0ff1add96be8290ba6cc') {throw 'Unexpected core'}
+          cargo fmt --check
+          if ($LASTEXITCODE) {throw 'Formatting failed'}
+          ./scripts/build-windows.ps1 -QtDir $env:QTDIR -MinGW $env:CYBERNET_MINGW -Core $env:CYBERNET_CORE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CyberNet-Windows-x64
+          path: ${{ env.CARGO_TARGET_DIR }}\CyberNet.exe
+          compression-level: 0
+          if-no-files-found: error
